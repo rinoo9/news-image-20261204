@@ -17,3 +17,8 @@ at dawn, and Vucic's party boycotting Serbia's presidential vote.
 
 `main.py` (Python 3.13, standard library only) copies the shipped
 `entry.png` to the output directory, so two runs are byte-identical.
+
+How it runs: `main.py` reads the shipped `entry.png`, checks it is
+a real PNG under 1 MiB at 1024x1024, writes it to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (or `/output`), then reads the
+copy back and refuses to finish unless it matches byte for byte.
