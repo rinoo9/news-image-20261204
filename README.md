@@ -18,6 +18,12 @@ at dawn, and Vucic's party boycotting Serbia's presidential vote.
 `main.py` (Python 3.13, standard library only) copies the shipped
 `entry.png` to the output directory, so two runs are byte-identical.
 
+Revision (v2): the hero photo now spans the full page width under a
+single-line headline, the Caracas photo is twice as wide, and the
+four smaller stories are horizontal cards — photo left, text right —
+instead of thin photo strips. `compose.py` rebuilds `entry.png`
+deterministically from the shipped photographs.
+
 How it runs: `main.py` reads the shipped `entry.png`, checks it is
 a real PNG under 1 MiB at 1024x1024, writes it to
 `$MAKEFUN_OUTPUT_DIR/entry.png` (or `/output`), then reads the
