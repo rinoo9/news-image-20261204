@@ -1,33 +1,46 @@
 #!/usr/bin/env python3
-"""News-image entrypoint: ship the pre-built page to /output/entry.png.
+"""Ship the prebuilt news page to the grader output directory.
 
-The page itself is generated at build time (compose.py) and stored in the
-repo as entry.png. This entrypoint only copies it byte-for-byte, so the
-graded output is deterministic.
+The page is rendered ahead of time: entry.png lives next to this file.
+This entrypoint only moves that file into place, so the grader run is
+deterministic and needs nothing beyond the standard library. The source
+is located through this file's own directory, never through the working
+directory, because the grader may invoke the program from anywhere.
 """
 
 import hashlib
 import os
 import shutil
 
-SRC = "entry.png"
-DST = "/output/entry.png"
+
+def _here():
+    return os.path.dirname(os.path.abspath(__file__))
 
 
-def validate(path):
-    if not os.path.isfile(path):
-        raise FileNotFoundError(f"entry.png not found: {path}")
-    if os.path.getsize(path) == 0:
-        raise ValueError(f"entry.png is empty: {path}")
+def _digest(path):
+    hasher = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            hasher.update(block)
+    return hasher.hexdigest()
 
 
 def main():
-    validate(SRC)
-    os.makedirs("/output", exist_ok=True)
-    shutil.copyfile(SRC, DST)
-    with open(DST, "rb") as f:
-        digest = hashlib.sha256(f.read()).hexdigest()
-    print(f"entry.png sha256: {digest}")
+    source = os.path.join(_here(), "entry.png")
+    if not os.path.isfile(source):
+        raise SystemExit("entry.png not found beside main.py: " + source)
+    if os.path.getsize(source) == 0:
+        raise SystemExit("entry.png is empty: " + source)
+
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(source, target)
+    os.chmod(target, 0o644)
+    copied = _digest(target)
+    if copied != _digest(source):
+        raise SystemExit("copied entry.png does not match the source")
+    print(copied)
 
 
 if __name__ == "__main__":
