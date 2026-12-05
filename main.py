@@ -5,9 +5,11 @@ The repository carries entry.png: a 1024x1024 newspaper front page
 summing up Friday 4 December 2026 — Kyiv's day of mourning after
 three days of Russian strikes, Gonzalez returning to Caracas after
 two years in exile, India's surprise half-point rate hike, a
-500-strong force deploying to Gaza within two months, Kim Jong Un
-riding home by armoured train at dawn, and Vucic's party
-boycotting Serbia's presidential vote. This program only copies
+500-strong force deploying to Gaza within two months, Italy's
+24-hour general strike, Bolton's six-month sentence for
+mishandling classified diaries, Kim Jong Un riding home by
+armoured train at dawn, and Vucic's party boycotting Serbia's
+presidential vote. This program only copies
 that image to the output directory as entry.png; it draws nothing,
 reads no network, and writes the same bytes on every run, so two
 runs are byte-identical by construction. The picture itself is

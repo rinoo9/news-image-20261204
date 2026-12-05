@@ -18,10 +18,12 @@ at dawn, and Vucic's party boycotting Serbia's presidential vote.
 `main.py` (Python 3.13, standard library only) copies the shipped
 `entry.png` to the output directory, so two runs are byte-identical.
 
-Revision (v2): the hero photo now spans the full page width under a
-single-line headline, the Caracas photo is twice as wide, and the
-four smaller stories are horizontal cards — photo left, text right —
-instead of thin photo strips. `compose.py` rebuilds `entry.png`
+Revision (v3): the lead is split — Kyiv photograph left, headline
+and deck in a right-hand column — and the six smaller stories are
+upright cards in two rows of three, photograph on top and words
+below, with two new stories from the day (Italy's 24-hour general
+strike and Bolton's six-month sentence) and a strip of the day's
+numbers above the round-up. `compose.py` rebuilds `entry.png`
 deterministically from the shipped photographs.
 
 How it runs: `main.py` reads the shipped `entry.png`, checks it is
